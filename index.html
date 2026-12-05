@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Праздничный вечер на террасе</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Montserrat:wght@500;600;700&display=swap">
 <style>
 :root{--ink:#f7e8cf;--panel:rgba(10,16,40,.72);--gold:#d9a441;--onGold:#1a1205;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -56,6 +56,13 @@ header,.panel{transition:opacity 1.2s}
 #wish,#cTitle{display:none}
 #cWish{font-size:clamp(30px,8vw,44px);line-height:1.15}
 .vwrap video{width:100%;height:100%;object-fit:contain;display:block}
+.face{font-family:Montserrat,system-ui,sans-serif;font-style:normal}
+.back{justify-content:flex-start;overflow-y:auto;gap:10px;padding:22px 22px 26px;-webkit-overflow-scrolling:touch}
+#cH{margin:0;font-size:clamp(19px,2.2vw,25px);font-weight:700;line-height:1.2;color:#7a3b12;text-align:left;width:100%}
+#cWish{font-size:clamp(12.5px,1.4vw,14.5px);line-height:1.55;font-weight:500;text-align:left;width:100%}
+#cWish p{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0 0 .8em}
+:root{--w:min(470px,44vw);--h:min(650px,84vh)}
+@media (max-width:760px),(max-aspect-ratio:1/1){:root{--w:min(90vw,380px);--h:min(340px,40vh)}#cWish{font-size:13px}#cH{font-size:19px}}
 </style>
 </head>
 <body class="intro">
@@ -66,7 +73,7 @@ header,.panel{transition:opacity 1.2s}
 <div id="card" role="dialog" aria-label="Открытка">
   <div class="book"><div class="pg"><div class="vwrap"><video id="vid" controls playsinline preload="metadata" src="assets/video.mp4"></video></div></div><div class="cover">
     <button class="face front" id="cover"><span class="kicker">для тебя</span><span class="big" id="cName">Альтаир</span><span class="hint">нажми, чтобы открыть</span></button>
-    <div class="face back"><h2 id="cTitle">С днём рождения, Альтаир!</h2><p id="cWish">Пусть каждый день дарит радость, а все мечты сбываются!</p></div></div></div><p class="tip">Коснись тёмного фона, чтобы перейти к торту</p><div hidden>
+    <div class="face back"><h2 id="cTitle">С днём рождения, Альтаир!</h2><h2 id="cH">Альтаир, с днём рождения! ❤️</h2><div id="cWish"><p>Хочу пожелать тебе по-настоящему счастливой жизни — не только той, в которой всё получается и всё идёт по плану, но и той, в которой даже в обычных днях находится что-то хорошее. Чтобы рядом были люди, с которыми легко и спокойно, с которыми можно смеяться до слёз, говорить обо всём на свете и просто оставаться собой.</p><p>Желаю, чтобы у тебя всегда находились силы и желание двигаться вперёд, чтобы ты не боялся больших целей и не забывал радоваться маленьким победам. Пусть будет больше спонтанных приятных моментов, незабываемых встреч, искренних разговоров и событий, которые потом с улыбкой вспоминаешь спустя годы.</p><p>Очень хочется, чтобы ты был доволен тем, как складывается твоя жизнь, чтобы у тебя всё получалось и чтобы ты как можно чаще чувствовал себя на своём месте. Не теряй себя, береги своё тепло и оставайся человеком, которым хочется восхищаться.</p><p>Пусть этот год принесёт тебе много хорошего, а впереди будет ещё больше поводов улыбаться. Будь счастлив! Обнимаю! ❤️</p></div></div></div></div><p class="tip">Коснись тёмного фона, чтобы перейти к торту</p><div hidden>
   </div>
 </div>
 <div class="panel">
@@ -297,7 +304,7 @@ cv.addEventListener('pointercancel',function(){drag=false});
 // интерфейс
 var cName=document.getElementById('cName'),cTitle=document.getElementById('cTitle'),cWish=document.getElementById('cWish'),lit=true,btn=document.getElementById('btn'),wish=document.getElementById('wish'),title=document.getElementById('title'),inName=document.getElementById('inName'),inWish=document.getElementById('inWish');
 function refresh(){var n=inName.value.trim();title.textContent=n?('С днём рождения, '+n+'!'):'С днём рождения!';
-  wish.textContent=lit?'Загадай желание и задуй свечи':(inWish.value.trim()||'Пусть всё сбудется!');drawBand(n||'Поздравляю!');cName.textContent=n||'Именинник';cTitle.textContent=title.textContent;cWish.textContent=title.textContent}
+  wish.textContent=lit?'Загадай желание и задуй свечи':(inWish.value.trim()||'Пусть всё сбудется!');drawBand(n||'Поздравляю!');cName.textContent=n||'Именинник';cTitle.textContent=title.textContent}
 inName.addEventListener('input',refresh);inWish.addEventListener('input',refresh);
 btn.addEventListener('click',function(){lit=!lit;flames.forEach(function(f){if(!f.userData.deco)f.visible=lit});btn.textContent=lit?'Задуть свечи':'Зажечь свечи снова';if(!lit)burst();refresh()});
 try{document.fonts.load('italic 600 40px "Cormorant Garamond"','Аа').then(refresh)}catch(e){}
